@@ -685,15 +685,13 @@ function settleLogoInHeader() {
     const logo = document.getElementById("brandLogo");
     const wrap = document.getElementById("heroLogoWrap");
     if (!logo || logo.classList.contains("in-header")) return;
+    if (document.documentElement.classList.contains("intro-lock")) return;
     logo.classList.remove("travel");
     logo.style.left = ""; logo.style.top = ""; logo.style.width = ""; logo.style.height = "";
     if (logo.parentElement !== document.body) document.body.appendChild(logo);
     logo.classList.add("in-header");
     logo.style.cursor = "pointer";
-    logo.onclick = function () {
-        if (location.hash === "#admin") location.hash = "";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    };
+    logo.onclick = function () { resetIntro(); };
     positionHeaderLogo();
     if (wrap) wrap.style.height = "0px";
 }
@@ -748,6 +746,38 @@ function enterStore(e) {
         settleLogoInHeader();
     });
     setTimeout(settleLogoInHeader, 1700);
+}
+
+/* Tapping the header logo puts the site back exactly where a fresh load
+   leaves it: intro at the top, big glowing logo in the hero, scroll locked,
+   ENTER STORE ready to run the travel again. */
+function resetIntro() {
+    closeBrandMenu();
+    closeAboutBrand();
+    toggleCart(false);
+    if (typeof selectedPageProductId !== "undefined" && selectedPageProductId !== null) {
+        try { returnToMainShop(); } catch(e) {}
+    }
+    if (location.hash === "#admin") { try { location.hash = ""; } catch(e) {} }
+    const logo = document.getElementById("brandLogo");
+    const wrap = document.getElementById("heroLogoWrap");
+    const controls = document.getElementById("topControls");
+    if (logo) {
+        logo.classList.remove("travel");
+        logo.classList.remove("in-header");
+        logo.style.left = ""; logo.style.top = ""; logo.style.width = ""; logo.style.height = "";
+        logo.style.cursor = "";
+        logo.onclick = null;
+        if (wrap && logo.parentElement !== wrap) wrap.appendChild(logo);
+    }
+    if (wrap) wrap.style.height = "";
+    if (controls) controls.classList.remove("active");
+    const de = document.documentElement;
+    const prevBehavior = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    de.style.scrollBehavior = prevBehavior;
+    lockIntro();
 }
 
 function toggleBrandMenu(e) {
