@@ -36,7 +36,8 @@ body.rtl .brand-menu { right: auto; left: 40px; }
 .brand-overlay { position: fixed; inset: 0; z-index: 10001; background: #0a0a0a; display: none; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .brand-overlay.open { display: block; }
 .brand-overlay__bar { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 16px 22px; background: rgba(10,10,10,0.94); border-bottom: 1px solid rgba(255,255,255,0.08); z-index: 2; }
-.brand-overlay__body { max-width: 640px; margin: 0 auto; padding: 34px 22px 100px; direction: rtl; text-align: right; }
+.brand-overlay__body { max-width: 640px; margin: 0 auto; padding: 34px 22px 100px; direction: ltr; text-align: left; }
+body.rtl .brand-overlay__body { direction: rtl; text-align: right; }
 .brand-overlay__title { font-size: 26px; font-weight: 800; margin-bottom: 28px; color: #fff; letter-spacing: 0.02em; }
 .brand-overlay__body p { font-size: 16px; line-height: 2; color: #d8d3c7; margin-bottom: 20px; }
 .brand-overlay__body p.brand-sign { color: #e7e1d3; font-weight: 700; }
@@ -148,14 +149,19 @@ select.form-input.is-empty { color: #75757d; }
   .cart-footer { padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); }
 }
 
+html.intro-lock{ overflow:hidden; height:100%; touch-action:none; overscroll-behavior:none; }
 .hero{ position:relative; z-index:3; height:100vh; display:flex; justify-content:center; align-items:center; flex-direction:column; text-align:center; padding:20px; }
 .hero-logo-wrap{ width:100%; display:flex; justify-content:center; align-items:center; margin-bottom:20px; }
-#brandLogo{ width:650px; max-width:88%; height:auto; display:block; }
+#brandLogo{ width:380px; max-width:50%; height:auto; display:block; animation: logoBreathe 5.6s ease-in-out infinite; }
+@keyframes logoBreathe{
+  0%, 100%{ filter: drop-shadow(0 0 5px rgba(255,255,255,0.14)) drop-shadow(0 0 18px rgba(255,255,255,0.08)); }
+  50%{ filter: drop-shadow(0 0 12px rgba(255,255,255,0.42)) drop-shadow(0 0 36px rgba(255,255,255,0.18)); }
+}
 #brandLogo.travel{ position:fixed; z-index:9993; margin:0; transition:left 1.2s cubic-bezier(.4,0,.2,1), top 1.2s cubic-bezier(.4,0,.2,1), width 1.2s cubic-bezier(.4,0,.2,1), height 1.2s cubic-bezier(.4,0,.2,1); will-change:left, top, width, height; }
-#brandLogo.in-header{ position:fixed; top:30px; left:40px; width:auto; height:36px; z-index:9993; margin:0; }
+#brandLogo.in-header{ position:fixed; top:30px; left:40px; width:auto; height:36px; z-index:9993; margin:0; animation:none; filter: drop-shadow(0 0 6px rgba(255,255,255,0.16)); }
 body.rtl #brandLogo.in-header{ left:auto; right:40px; }
 @media (max-width:600px){ #brandLogo.in-header{ top:33px; left:16px; height:30px; } body.rtl #brandLogo.in-header{ left:auto; right:16px; } }
-@media (prefers-reduced-motion: reduce){ #brandLogo.travel{ transition:none !important; } }
+@media (prefers-reduced-motion: reduce){ #brandLogo.travel{ transition:none !important; } #brandLogo{ animation:none !important; filter: drop-shadow(0 0 9px rgba(255,255,255,0.26)) drop-shadow(0 0 26px rgba(255,255,255,0.12)); } }
 .desc{ margin-top:25px; color:#aaa; max-width:600px; font-size:18px; }
 .btn{ margin-top:40px; padding:16px 50px; border:1px solid white; background:transparent; color:white; cursor:pointer; font-size:14px; }
 .btn:hover{ background:white; color:black; }
@@ -294,15 +300,7 @@ body.admin-mode::before{ content:""; position:fixed; top:0; left:0; right:0; hei
   <div class="brand-overlay__bar">
     <span class="close-cart" onclick="closeAboutBrand()">&times;</span>
   </div>
-  <div class="brand-overlay__body">
-    <h2 class="brand-overlay__title">RAHAL | رحّال</h2>
-    <p>رحّال مش مجرد براند، لكنه فكرة بدأت من الإيمان بأن لكل إنسان رحلة خاصة، وهوية تستحق أن تُعبّر عنها.</p>
-    <p>اتعمل رحّال علشان يكون مساحة تجمع بين الأصالة والحداثة، وتقدم الثقافة العربية بروح مختلفة تواكب الجيل الجديد.</p>
-    <p>اسم رحّال مستوحى من فكرة الرحلة المستمرة؛ رحلة البحث عن الذات، واكتشاف الاختلاف، وصناعة هوية خاصة.</p>
-    <p>نحن لا نسعى لأن نكون نسخة من أحد، بل نؤمن أن لكل شخص حكايته الخاصة.</p>
-    <p>لكل رحلة بداية، ولكل بداية حكاية… وخلي حكايتك أنت البداية.</p>
-    <p class="brand-sign">RAHAL — كن أنت الحكاية.</p>
-  </div>
+  <div class="brand-overlay__body" id="brandOverlayBody"></div>
 </div>
 
 <div id="mainShopPage">
@@ -433,6 +431,7 @@ body.admin-mode::before{ content:""; position:fixed; top:0; left:0; right:0; hei
 </footer>
 
 <script>
+try { document.documentElement.classList.add("intro-lock"); } catch(e) {}
 try { emailjs.init("OYlLhPyLEJhJrsCTY"); } catch(e) { console.log(e); }
 
 let currentLang = "en"; 
@@ -539,29 +538,42 @@ function sendOrderToTelegram() {
     const money = n => Math.round(Number(n) || 0).toLocaleString("en-US") + " " + (currentLang === "en" ? "EGP" : "ج.م");
     const payAr = { "Cash on Delivery": translations.ar.pay1, "Visa / Mastercard": translations.ar.payVisa, "Vodafone Cash": translations.ar.payVodafone };
     const paymentTitle = currentLang === "en" ? selectedPaymentType : (payAr[selectedPaymentType] || selectedPaymentType);
+    const L = currentLang === "en" ? {
+        head: "NEW ORDER — RAHAL",
+        order: "Order: ", name: "Name: ", phone: "Phone: ", gov: "Governorate: ",
+        address: "Address: ", notes: "Notes: ", items: "Items:",
+        subtotal: "Subtotal: ", shipping: "Shipping: ", total: "TOTAL: ", payment: "Payment: ",
+        free: "FREE", lang: "Site language: EN"
+    } : {
+        head: "طلب جديد — رحال",
+        order: "رقم الطلب: ", name: "الاسم: ", phone: "الموبايل: ", gov: "المحافظة: ",
+        address: "العنوان: ", notes: "ملاحظات: ", items: "المنتجات:",
+        subtotal: "الإجمالي الفرعي: ", shipping: "الشحن: ", total: "الإجمالي: ", payment: "الدفع: ",
+        free: "مجاني", lang: "لغة الموقع: AR"
+    };
     const lines = [];
-    lines.push("NEW ORDER — RAHAL / طلب جديد");
-    lines.push("Order: " + orderId);
+    lines.push(L.head);
+    lines.push(L.order + orderId);
     lines.push("");
-    if (name) lines.push("Name / الاسم: " + name);
-    if (phone) lines.push("Phone / الموبايل: " + phone);
-    if (gov) lines.push("Governorate / المحافظة: " + gov);
-    if (address) lines.push("Address / العنوان: " + address);
-    if (notes) lines.push("Notes / ملاحظات: " + notes);
+    if (name) lines.push(L.name + name);
+    if (phone) lines.push(L.phone + phone);
+    if (gov) lines.push(L.gov + gov);
+    if (address) lines.push(L.address + address);
+    if (notes) lines.push(L.notes + notes);
     lines.push("");
-    lines.push("Items / المنتجات:");
+    lines.push(L.items);
     cartGroups().forEach((g, n) => {
         const p = productsData[g.productId];
         const itemTitle = p ? p.titles[currentLang] : g.title;
         lines.push("  " + (n + 1) + ") " + itemTitle + " — " + g.size + " × " + g.qty + " = " + money(g.price * g.qty));
     });
     lines.push("");
-    lines.push("Subtotal / الإجمالي الفرعي: " + money(total));
-    lines.push("Shipping / الشحن: " + (shipCost === 0 ? "FREE / مجاني" : money(shipCost)));
-    lines.push("TOTAL / الإجمالي: " + money(grandTotal));
-    lines.push("Payment / الدفع: " + paymentTitle);
+    lines.push(L.subtotal + money(total));
+    lines.push(L.shipping + (shipCost === 0 ? L.free : money(shipCost)));
+    lines.push(L.total + money(grandTotal));
+    lines.push(L.payment + paymentTitle);
     lines.push("");
-    lines.push("Site language: " + (currentLang === "en" ? "EN" : "AR") + " · " + new Date().toLocaleString("en-GB", { hour12: false }));
+    lines.push(L.lang + " · " + new Date().toLocaleString("en-GB", { hour12: false }));
     const msg = lines.join("\n");
     const btn = document.getElementById("submitOrderBtn"); btn.innerText = t.processing; btn.disabled = true;
     
@@ -624,7 +636,7 @@ function toggleLanguage() { currentLang = currentLang === "en" ? "ar" : "en"; do
 
 function updateUILanguage() { 
     const t = translations[currentLang]; document.getElementById("langBtn").innerText = t.langBtn; document.getElementById("heroDesc").innerHTML = t.heroDesc; document.getElementById("enterBtn").innerText = t.enterBtn; document.getElementById("collectionTitle").innerText = t.collectionTitle; document.getElementById("backBtn").innerText = t.backBtn; document.getElementById("selectSizeTitle").innerText = t.selectSizeTitle; document.getElementById("addToCartBtn").innerText = t.addToCartBtn; document.getElementById("buyNowBtn").innerText = t.buyNowBtn; document.getElementById("paymentTitle").innerText = t.paymentTitle; document.getElementById("payVisa").innerText = t.payVisa; document.getElementById("payVodafone").innerText = t.payVodafone; document.getElementById("pay1").innerText = t.pay1; document.getElementById("cartTitle").innerText = t.cartTitle; document.getElementById("formTitle").innerText = t.formTitle; document.getElementById("custName").placeholder = t.placeholderName; document.getElementById("custPhone").placeholder = t.placeholderPhone; document.getElementById("custAddress").placeholder = t.placeholderAddress; document.getElementById("custNotes").placeholder = t.placeholderNotes; document.getElementById("totalWord").innerText = t.totalWord; document.getElementById("subtotalWord").innerText = t.subtotalWord; document.getElementById("aboutBrandBtn").innerText = t.aboutBrand; document.getElementById("shippingWord").innerText = t.shippingWord; renderGovernorates(); updateCartUI(); document.getElementById("submitOrderBtn").innerText = t.submitOrderBtn; document.getElementById("clearCartBtn").innerText = t.clearCartBtn; document.getElementById("relatedTitle").innerText = t.relatedTitle; document.getElementById("ordersTitle").innerText = t.ordersTitle;
-    Object.keys(productsData).forEach(key => { const prod = productsData[key]; const el = document.getElementById(`p${prod.id}-title`); if(el) el.innerText = prod.titles[currentLang]; }); if(selectedPageProductId) { document.getElementById("pageProductTitle").innerText = productsData[selectedPageProductId].titles[currentLang]; renderRelatedProducts(selectedPageProductId); } updateCartUI(); updateOrdersUI();
+    Object.keys(productsData).forEach(key => { const prod = productsData[key]; const el = document.getElementById(`p${prod.id}-title`); if(el) el.innerText = prod.titles[currentLang]; }); if(selectedPageProductId) { document.getElementById("pageProductTitle").innerText = productsData[selectedPageProductId].titles[currentLang]; renderRelatedProducts(selectedPageProductId); } updateCartUI(); updateOrdersUI(); renderBrandOverlay();
 }
 
 function navigateToProductPage(id) { selectedPageProductId = id; currentImageIndex = 0; const product = productsData[id]; document.getElementById("pageProductTitle").innerText = product.titles[currentLang]; document.getElementById("pageProductPrice").innerText = product.price + " EGP"; renderSizes(product); updateSliderUI(); renderRelatedProducts(id); document.getElementById("mainShopPage").style.display = "none"; document.getElementById("independentProductPage").classList.add("active"); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -686,8 +698,12 @@ function settleLogoInHeader() {
     if (wrap) wrap.style.height = "0px";
 }
 
+function unlockIntro() { document.documentElement.classList.remove("intro-lock"); }
+function lockIntro() { document.documentElement.classList.add("intro-lock"); }
+
 function enterStore(e) {
     if (e) e.preventDefault();
+    unlockIntro();
     const logo = document.getElementById("brandLogo");
     const wrap = document.getElementById("heroLogoWrap");
     const shop = document.getElementById("shop");
@@ -748,7 +764,45 @@ function closeBrandMenu() {
     if (m) m.classList.remove("open");
     if (b) b.setAttribute("aria-expanded", "false");
 }
+const BRAND_STORY = {
+    ar: {
+        title: "أحنا مين",
+        paras: [
+            "رحّال مش مجرد براند، لكنه فكرة بدأت من الإيمان بأن لكل إنسان رحلة خاصة، وهوية تستحق أن تُعبّر عنها.",
+            "اتعمل رحّال علشان يكون مساحة تجمع بين الأصالة والحداثة، وتقدم الثقافة العربية بروح مختلفة تواكب الجيل الجديد.",
+            "اسم رحّال مستوحى من فكرة الرحلة المستمرة؛ رحلة البحث عن الذات، واكتشاف الاختلاف، وصناعة هوية خاصة.",
+            "نحن لا نسعى لأن نكون نسخة من أحد، بل نؤمن أن لكل شخص حكايته الخاصة.",
+            "لكل رحلة بداية، ولكل بداية حكاية… وخلي حكايتك أنت البداية."
+        ],
+        sign: "RAHAL — كن أنت الحكاية."
+    },
+    en: {
+        title: "Who We Are",
+        paras: [
+            "Rahal is not just a brand. It is an idea that started with the belief that every person has their own journey, and an identity worth expressing.",
+            "Rahal was made to be a space where authenticity and modernity meet, presenting Arab culture with a different spirit that speaks to this generation.",
+            "The name Rahal comes from the idea of a journey that never ends: the search for yourself, discovering what makes you different, and building an identity of your own.",
+            "We are not trying to be a copy of anyone. We believe every person has their own story.",
+            "Every journey has a beginning, and every beginning has a story. Let your story be the beginning."
+        ],
+        sign: "RAHAL — Be the story."
+    }
+};
+
+function renderBrandOverlay() {
+    const box = document.getElementById("brandOverlayBody");
+    const story = BRAND_STORY[currentLang] || BRAND_STORY.ar;
+    if (box) {
+        box.innerHTML = '<h2 class="brand-overlay__title">' + story.title + '</h2>' +
+            story.paras.map(p => '<p>' + p + '</p>').join('') +
+            '<p class="brand-sign">' + story.sign + '</p>';
+    }
+    const btn = document.getElementById("aboutBrandBtn");
+    if (btn) btn.textContent = currentLang === "en" ? "Who We Are" : "أحنا مين";
+}
+
 function openAboutBrand() {
+    renderBrandOverlay();
     closeBrandMenu();
     const o = document.getElementById("brandOverlay");
     if (!o) return;
@@ -1125,6 +1179,7 @@ function applyAdminRoute() {
     if (!page || !shop) return;
     if (location.hash === "#admin") {
         document.body.classList.add("admin-mode");
+        unlockIntro();
         page.classList.add("active");
         shop.style.display = "none";
         if (prod) prod.classList.remove("active");
@@ -1140,6 +1195,7 @@ function applyAdminRoute() {
 
 window.addEventListener("hashchange", applyAdminRoute);
 window.addEventListener("load", applyAdminRoute);
+window.addEventListener("load", renderBrandOverlay);
 
 // تشغيل الخلفية المتحركة مباشرة
 animate(); 
