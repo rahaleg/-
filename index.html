@@ -32,33 +32,101 @@ body.rtl .top-controls { right: auto; left: 40px; }
 .toast-notification { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: #ffffff; color: #000000; padding: 15px 30px; font-weight: bold; border-radius: 4px; z-index: 10000; box-shadow: 0 5px 20px rgba(255,255,255,0.2); transition: bottom 0.4s ease, opacity 0.4s ease; opacity: 0; font-size: 14px; pointer-events: none; }
 .toast-notification.show { bottom: 40px; opacity: 1; }
 
-.cart-sidebar { position: fixed; top: 0; right: -450px; width: 400px; max-width: 100%; height: 100vh; background: #0a0a0a; border-left: 1px solid #222; z-index: 9995; padding: 30px; display: flex; flex-direction: column; transition: 0.4s ease; overflow-y: auto; }
-body.rtl .cart-sidebar { right: auto; left: -450px; border-left: none; border-right: 1px solid #222; }
+/* ====== السلة (شكل جديد زي موقع رحال الجديد) ====== */
+.cart-sidebar {
+  position: fixed; top: 0; right: -480px; width: 420px; max-width: 100%;
+  height: 100%; height: 100dvh; background: #0a0a0a;
+  border-left: 1px solid rgba(255,255,255,0.10); z-index: 9995;
+  display: flex; flex-direction: column; transition: right 0.4s ease, left 0.4s ease;
+}
+body.rtl .cart-sidebar { right: auto; left: -480px; border-left: none; border-right: 1px solid rgba(255,255,255,0.10); }
 .cart-sidebar.active { right: 0; }
 body.rtl .cart-sidebar.active { left: 0; }
-.cart-sidebar-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; padding-bottom: 15px; margin-bottom: 20px; }
-.close-cart { font-size: 28px; cursor: pointer; color: #666; transition: 0.3s; }
-.close-cart:hover { color: white; }
-.cart-items-list { margin-bottom: 20px; }
-.cart-item { background: #1c1c1c; border: 1px solid #333; padding: 15px; margin-bottom: 12px; border-radius: 6px; display: flex; flex-direction: column; gap: 10px; }
-.cart-item-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 14px;}
-.cart-item-size { font-size: 12px; color: #aaa; margin-bottom: 5px; }
-.btn-remove { background: #d9534f; color: white; border: none; padding: 8px; cursor: pointer; border-radius: 4px; transition: 0.3s; width: 100%; font-weight: bold;}
+
+.cart-sidebar-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 22px; border-bottom: 1px solid rgba(255,255,255,0.10);
+  flex: 0 0 auto;
+}
+.cart-sidebar-header h3 { font-size: 13px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+.close-cart { font-size: 24px; line-height: 1; cursor: pointer; color: #75757d; transition: 0.2s; padding: 4px; }
+.close-cart:hover { color: #fff; }
+
+.cart-scroll { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 22px; }
+
+.cart-items-list { border-top: 1px solid rgba(255,255,255,0.10); }
+.cart-item {
+  display: grid; grid-template-columns: 72px 1fr; gap: 14px;
+  padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+.cart-item__img {
+  width: 72px; height: 90px; object-fit: contain; display: block;
+  background: #141414; border: 1px solid rgba(255,255,255,0.10);
+}
+.cart-item__top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.cart-item__name { font-size: 14px; font-weight: 700; line-height: 1.4; }
+.cart-item__meta { font-size: 12px; color: #75757d; margin-top: 3px; }
+.cart-item__price { font-size: 14px; font-weight: 700; white-space: nowrap; color: #e7e1d3; direction: ltr; unicode-bidi: isolate; }
+.cart-item__bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+
+.qty { display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,0.24); height: 36px; }
+.qty button {
+  width: 32px; height: 100%; background: transparent; border: 0; color: #fff;
+  font-size: 16px; line-height: 1; cursor: pointer;
+}
+.qty button:hover { color: #e7e1d3; }
+.qty .qty-val { min-width: 34px; text-align: center; font-size: 13px; font-weight: 700; }
+
+.cart-remove {
+  background: none; border: 0; cursor: pointer; font-size: 12px; color: #75757d;
+  border-bottom: 1px solid transparent; padding: 2px 0; font-family: inherit;
+}
+.cart-remove:hover { color: #e4574f; border-color: #e4574f; }
+.cart-empty { color: #75757d; font-size: 14px; text-align: center; padding: 28px 0; }
+
+/* سجل الطلبات: نفس شكل الموقع الأصلي بالظبط */
+.btn-remove { background: #d9534f; color: white; border: none; padding: 8px; cursor: pointer; border-radius: 4px; transition: 0.3s; width: 100%; font-weight: bold; }
 .btn-remove:hover { background: #c9302c; }
+.order-item { background: #222; border: 1px dashed #555; padding: 15px; margin-bottom: 12px; border-radius: 6px; transition: 0.3s; }
+.order-header { display: flex; justify-content: space-between; margin-bottom: 10px; color: #4cae4c; font-size: 14px; }
 
-.order-item { background: #222; border: 1px dashed #555; padding: 15px; margin-bottom: 12px; border-radius: 6px; transition: 0.3s;}
-.order-header { display: flex; justify-content: space-between; margin-bottom: 10px; color: #4cae4c; font-size: 14px;}
+.customer-info-form { border-top: 1px solid rgba(255,255,255,0.10); padding: 18px 0 6px; margin-top: 4px; }
+.form-title { font-size: 11px; color: #75757d; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+.form-input {
+  width: 100%; background: #111114; border: 1px solid rgba(255,255,255,0.10);
+  color: #fff; padding: 13px; font-size: 13px; margin-bottom: 10px; outline: none;
+  border-radius: 0; font-family: inherit;
+}
+.form-input:focus { border-color: rgba(255,255,255,0.4); }
 
-.customer-info-form { border-top: 1px solid #222; padding-top: 15px; margin-bottom: 15px; }
-.form-title { font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
-.form-input { width: 100%; background: #111; border: 1px solid #222; color: white; padding: 12px; font-size: 13px; margin-bottom: 10px; outline: none; }
-.form-input:focus { border-color: white; }
-.cart-footer { border-top: 1px solid #222; padding-top: 15px; }
-.cart-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; margin-bottom: 15px; }
-.checkout-btn { width: 100%; padding: 14px; background: white; color: black; border: none; font-weight: bold; cursor: pointer; margin-bottom: 10px; transition: 0.3s;}
-.checkout-btn:hover { background: #ddd;}
-.clear-cart-btn { width: 100%; padding: 10px; background: transparent; border: 1px solid #ff4444; color: #ff4444; cursor: pointer; transition: 0.3s;}
-.clear-cart-btn:hover { background: #ff4444; color: white; }
+.cart-orders { border-top: 1px solid rgba(255,255,255,0.10); margin-top: 10px; padding: 18px 0 24px; }
+.cart-orders h3 { margin-bottom: 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #75757d; }
+
+.cart-footer {
+  flex: 0 0 auto; border-top: 1px solid rgba(255,255,255,0.10); background: #0a0a0a;
+  padding: 16px 22px calc(16px + env(safe-area-inset-bottom));
+}
+.cart-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+.cart-total span:last-child { color: #e7e1d3; direction: ltr; unicode-bidi: isolate; }
+.checkout-btn {
+  width: 100%; padding: 16px; background: #e7e1d3; color: #0a0a0a; border: 1px solid #e7e1d3;
+  font-weight: 800; font-size: 13px; letter-spacing: 0.08em; cursor: pointer; transition: 0.2s;
+  font-family: inherit; margin-bottom: 8px;
+}
+.checkout-btn:hover { background: #fff; border-color: #fff; }
+.clear-cart-btn {
+  width: 100%; padding: 11px; background: transparent; border: 1px solid rgba(255,255,255,0.24);
+  color: #75757d; cursor: pointer; transition: 0.2s; font-size: 12px; font-family: inherit;
+}
+.clear-cart-btn:hover { border-color: #e4574f; color: #e4574f; }
+
+@media (max-width: 560px) {
+  .cart-sidebar { width: 100%; border-left: 0; }
+  body.rtl .cart-sidebar { border-right: 0; }
+  .cart-sidebar-header { padding: 16px 18px; }
+  .cart-scroll { padding: 0 18px; }
+  .cart-footer { padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); }
+}
 
 .hero{ position:relative; z-index:3; height:100vh; display:flex; justify-content:center; align-items:center; flex-direction:column; text-align:center; padding:20px; }
 .logo{ width:650px; max-width:90%; margin-bottom:20px; }
@@ -70,6 +138,9 @@ body.rtl .cart-sidebar.active { left: 0; }
 .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:35px; }
 .card{ background:#111; border:1px solid #222; text-align: center; overflow:hidden; }
 .card img{ width:100%; height:450px; object-fit: contain; background: #111; cursor:pointer; }
+.card-media { position: relative; display: block; }
+.card-img-alt { position: absolute; top: 0; left: 0; width: 100%; height: 450px; object-fit: contain; background: #111; opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .card-media:hover .card-img-alt { opacity: 1; } }
 .product-page-section { position: relative; z-index: 3; padding: 100px 8% 120px 8%; background: #050505; min-height: 100vh; display: none; }
 .product-page-section.active { display: block; }
 .back-to-shop-btn { background: transparent; border: none; color: #888; cursor: pointer; font-size: 14px; margin-bottom: 40px; }
@@ -128,21 +199,28 @@ footer { position: relative; z-index: 3; padding: 50px 40px; text-align: center;
     <h3 id="cartTitle">YOUR CART</h3>
     <span class="close-cart" onclick="toggleCart(false)">&times;</span>
   </div>
-  <div class="cart-items-list" id="cartItemsList"></div>
-  <div class="customer-info-form">
-    <div class="form-title" id="formTitle">Shipping & Contact Details</div>
-    <input type="text" id="custName" class="form-input" placeholder="Full Name" required>
-    <input type="tel" id="custPhone" class="form-input" placeholder="Phone Number" required>
-    <input type="text" id="custAddress" class="form-input" placeholder="Shipping Address Details" required>
+
+  <div class="cart-scroll">
+    <div class="cart-items-list" id="cartItemsList"></div>
+
+    <div class="customer-info-form">
+      <div class="form-title" id="formTitle">Shipping & Contact Details</div>
+      <input type="text" id="custName" class="form-input" placeholder="Full Name" required>
+      <input type="tel" id="custPhone" class="form-input" placeholder="Phone Number" required>
+      <input type="text" id="custAddress" class="form-input" placeholder="Shipping Address Details" required>
+    </div>
+
+    <div class="cart-orders">
+      <h3 id="ordersTitle">Order History</h3>
+      <div id="orderHistoryList"></div>
+    </div>
   </div>
+
   <div class="cart-footer">
     <div class="cart-total"><span id="totalWord">Total:</span> <span id="cartTotalSum">0 EGP</span></div>
     <button class="checkout-btn" id="submitOrderBtn" onclick="sendOrderToTelegram()">SUBMIT ORDER</button>
     <button class="clear-cart-btn" id="clearCartBtn" onclick="clearCart()">CLEAR CART</button>
   </div>
-  <hr style="border-color: #222; margin: 25px 0;">
-  <h3 id="ordersTitle" style="margin-bottom: 15px; font-size: 16px; text-transform: uppercase; letter-spacing: 1px;">Order History</h3>
-  <div id="orderHistoryList"></div>
 </div>
 
 <div id="mainShopPage">
@@ -356,7 +434,7 @@ function updateOrdersUI() {
     });
 }
 
-function renderMainShopProducts() { const container = document.getElementById("mainCardsContainer"); if(!container) return; container.innerHTML = ""; Object.keys(productsData).forEach(key => { const prod = productsData[key]; const currentTitle = prod.titles[currentLang]; container.innerHTML += `<div class="card"><img src="${prod.images[0]}" onclick="navigateToProductPage(${prod.id})"><div class="card-content"><h3 id="p${prod.id}-title" style="margin: 15px 0 10px 0;">${currentTitle}</h3><div style="font-size: 18px; font-weight: bold; color: #fff; margin-bottom: 15px;">${prod.price} EGP</div></div></div>`; }); }
+function renderMainShopProducts() { const container = document.getElementById("mainCardsContainer"); if(!container) return; container.innerHTML = ""; Object.keys(productsData).forEach(key => { const prod = productsData[key]; const currentTitle = prod.titles[currentLang]; container.innerHTML += `<div class="card"><div class="card-media" onclick="navigateToProductPage(${prod.id})"><img src="${prod.images[0]}" alt=""><img class="card-img-alt" src="${(prod.images && prod.images[1]) ? prod.images[1] : prod.images[0]}" alt="" aria-hidden="true"></div><div class="card-content"><h3 id="p${prod.id}-title" style="margin: 15px 0 10px 0;">${currentTitle}</h3><div style="font-size: 18px; font-weight: bold; color: #fff; margin-bottom: 15px;">${prod.price} EGP</div></div></div>`; }); }
 function toggleLanguage() { currentLang = currentLang === "en" ? "ar" : "en"; document.body.classList.toggle("rtl", currentLang === "ar"); updateUILanguage(); }
 
 function updateUILanguage() { 
@@ -397,15 +475,78 @@ function addProductFromPageToCart(openCart) {
     if(openCart) { toggleCart(true); } else { const toast = document.getElementById("toastNotification"); toast.innerText = translations[currentLang].addedSuccess; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2000); } 
 }
 
-function updateCartUI() { 
-    document.getElementById("cartCount").innerText = cart.length; const list = document.getElementById("cartItemsList"); if(!list) return; list.innerHTML = ""; let total = 0; let t = translations[currentLang]; 
-    cart.forEach(item => { 
-        total += item.price; 
-        const matchedProduct = productsData[item.productId];
-        const displayTitle = matchedProduct ? matchedProduct.titles[currentLang] : item.title;
-        list.innerHTML += `<div class="cart-item"><div class="cart-item-header"><span>${displayTitle}</span><span>${item.price} EGP</span></div><div class="cart-item-size">${t.sizeWord}: ${item.size}</div><button class="btn-remove" onclick="removeItem(${item.id}); event.stopPropagation();">${t.removeBtn}</button></div>`; 
-    }); 
-    document.getElementById("cartTotalSum").innerText = total + " EGP"; 
+function cartGroups() {
+    const map = {};
+    cart.forEach(item => {
+        const k = item.productId + '|' + item.size;
+        if (!map[k]) map[k] = { key: k, productId: item.productId, size: item.size, title: item.title, price: item.price, qty: 0 };
+        map[k].qty += 1;
+    });
+    return Object.keys(map).map(k => map[k]);
+}
+
+function updateCartUI() {
+    document.getElementById("cartCount").innerText = cart.length;
+    const list = document.getElementById("cartItemsList"); if (!list) return;
+    const t = translations[currentLang];
+    let total = 0;
+    const groups = cartGroups();
+    if (!groups.length) {
+        list.innerHTML = `<p class="cart-empty">${currentLang === 'ar' ? 'السلة فاضية' : 'Your cart is empty'}</p>`;
+    } else {
+        list.innerHTML = groups.map(g => {
+            const p = productsData[g.productId];
+            const title = p ? p.titles[currentLang] : g.title;
+            const img = (p && p.images && p.images[0]) ? p.images[0] : '';
+            const line = g.price * g.qty;
+            total += line;
+            return `<div class="cart-item">
+                ${img ? `<img class="cart-item__img" src="${img}" alt="">` : `<span class="cart-item__img"></span>`}
+                <div>
+                    <div class="cart-item__top">
+                        <div>
+                            <div class="cart-item__name">${title}</div>
+                            <div class="cart-item__meta">${t.sizeWord}: ${g.size}</div>
+                        </div>
+                        <div class="cart-item__price">${line} EGP</div>
+                    </div>
+                    <div class="cart-item__bottom">
+                        <div class="qty">
+                            <button type="button" onclick="changeQty('${g.key}',-1); event.stopPropagation();" aria-label="less">−</button>
+                            <span class="qty-val">${g.qty}</span>
+                            <button type="button" onclick="changeQty('${g.key}',1); event.stopPropagation();" aria-label="more">+</button>
+                        </div>
+                        <button type="button" class="cart-remove" onclick="removeLine('${g.key}'); event.stopPropagation();">${t.removeBtn}</button>
+                    </div>
+                </div>
+            </div>`;
+        }).join("");
+    }
+    document.getElementById("cartTotalSum").innerText = total + " EGP";
+}
+
+function changeQty(key, delta) {
+    const parts = key.split('|');
+    const pid = parts[0], size = parts[1];
+    const idxs = [];
+    cart.forEach((i, n) => { if (String(i.productId) === String(pid) && String(i.size) === String(size)) idxs.push(n); });
+    if (!idxs.length) return;
+    if (delta > 0) {
+        const src = cart[idxs[0]];
+        cart.push({ id: Date.now() + Math.floor(Math.random() * 1000), productId: src.productId, title: src.title, price: src.price, size: src.size });
+    } else {
+        cart.splice(idxs[idxs.length - 1], 1);
+    }
+    localStorage.setItem('rahal_cart', JSON.stringify(cart));
+    updateCartUI();
+}
+
+function removeLine(key) {
+    const parts = key.split('|');
+    const pid = parts[0], size = parts[1];
+    cart = cart.filter(i => !(String(i.productId) === String(pid) && String(i.size) === String(size)));
+    localStorage.setItem('rahal_cart', JSON.stringify(cart));
+    updateCartUI();
 }
 
 function removeItem(id) { cart = cart.filter(i=>i.id!==id); localStorage.setItem('rahal_cart', JSON.stringify(cart)); updateCartUI(); }
